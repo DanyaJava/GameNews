@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="page">{{ 'Редактирование новости' if editing else 'Новая новость' }}</h1>
+<form method="post" class="panel">
+  <label>Игра
+    <select name="game">{% for k, v in GAMES.items() %}<option value="{{ k }}" {{ 'selected' if n and n.game == k }}>{{ v.name }}</option>{% endfor %}</select>
+  </label>
+  <label>Тип
+    <select name="kind">{% for k, v in KINDS.items() %}<option value="{{ k }}" {{ 'selected' if n and n.kind == k }}>{{ v }}</option>{% endfor %}</select>
+  </label>
+  <label>Версия или месяц (например, 7.42a или Декабрь 2026)<input name="version" value="{{ n.version if n else '' }}"></label>
+  <label>Заголовок<input name="title" required value="{{ n.title if n else '' }}"></label>
+  <label>Краткое описание<input name="summary" value="{{ n.summary if n else '' }}"></label>
+  <label>Ссылка на картинку (необязательно)<input name="image" placeholder="https://..." value="{{ n.image if n else '' }}"></label>
+  <label>Ссылка на источник (необязательно)<input name="source" placeholder="https://..." value="{{ n.source if n else '' }}"></label>
+  <label>Текст (абзацы разделяй пустой строкой)<textarea name="body" rows="12" required>{{ n.body if n else '' }}</textarea></label>
+  <button class="btn">Сохранить</button> <a class="mut" href="/admin">Отмена</a>
+</form>
+{% endblock %}

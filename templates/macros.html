@@ -1,0 +1,9 @@
+{% macro card(n, big=False) %}
+<article class="card {{ 'big' if big }}" style="--c:{{ GAMES[n.game].color }}">
+  {% if n.image %}<a href="/news/{{ n.id }}"><img src="{{ n.image }}" alt="" loading="lazy"></a>{% endif %}
+  <div class="meta"><span class="chip">{{ GAMES[n.game].name }}</span><span class="kind">{{ KINDS[n.kind] }}{% if n.version %} {{ n.version }}{% endif %}</span><span>{{ n.created|d }}</span></div>
+  <h3><a href="/news/{{ n.id }}">{{ n.title }}</a></h3>
+  {% if n.summary %}<p>{{ n.summary }}</p>{% endif %}
+  <div class="meta"><span>♥ {{ n.likes }}</span><span>Комментариев: {{ n.comments }}</span><span>Просмотров: {{ n.views }}</span></div>
+</article>
+{% endmacro %}

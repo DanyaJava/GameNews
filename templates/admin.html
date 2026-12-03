@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="page">Админ-панель</h1>
+<div class="stats">{% for label, v in stats %}<div class="panel"><b>{{ v }}</b><span class="mut">{{ label }}</span></div>{% endfor %}</div>
+
+<div class="head"><h2>Новости</h2><a class="btn" href="/admin/news/new">Добавить новость</a></div>
+<div class="scroll"><table>
+  <tr><th>Заголовок</th><th>Игра</th><th>Дата</th><th>♥</th><th>Комм.</th><th>Просм.</th><th></th></tr>
+  {% for n in news %}
+  <tr>
+    <td><a href="/news/{{ n.id }}"><u>{{ n.title }}</u></a></td><td>{{ GAMES[n.game].name }}</td><td>{{ n.created|d }}</td>
+    <td>{{ n.likes }}</td><td>{{ n.comments }}</td><td>{{ n.views }}</td>
+    <td class="row"><a href="/admin/news/{{ n.id }}/edit">Изменить</a>
+      <form method="post" action="/admin/news/{{ n.id }}/delete" onsubmit="return confirm('Удалить новость вместе с комментариями?')"><button class="link">Удалить</button></form></td>
+  </tr>
+  {% endfor %}
+</table></div>
+
+<h2>Последние комментарии</h2>
+{% for c in comments %}
+<div class="comment"><div class="meta"><b>{{ c.username }}</b><span>к «{{ c.title }}»</span><span>{{ c.created[:16] }}</span>
+  <form method="post" action="/comment/{{ c.id }}/delete" class="inline"><button class="link">Удалить</button></form></div><p>{{ c.body }}</p></div>
+{% else %}<p class="mut">Комментариев пока нет.</p>{% endfor %}
+{% endblock %}

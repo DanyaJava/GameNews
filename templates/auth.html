@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<form method="post" class="panel narrow">
+  <h2>{{ 'Вход' if mode == 'login' else 'Регистрация' }}</h2>
+  <input name="username" placeholder="Логин" required minlength="3" autofocus>
+  <input name="password" type="password" placeholder="Пароль" required minlength="6">
+  <button class="btn">{{ 'Войти' if mode == 'login' else 'Создать аккаунт' }}</button>
+  <p class="mut">{% if mode == 'login' %}Нет аккаунта? <a href="/register"><u>Зарегистрироваться</u></a>{% else %}Уже есть аккаунт? <a href="/login"><u>Войти</u></a>{% endif %}</p>
+</form>
+{% endblock %}

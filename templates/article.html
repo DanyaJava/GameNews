@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ n.title }} · GameNews{% endblock %}
+{% block body %}
+<article class="post" style="--c:{{ GAMES[n.game].color }}">
+  <div class="meta"><a class="chip" href="/game/{{ n.game }}">{{ GAMES[n.game].name }}</a><span class="kind">{{ KINDS[n.kind] }}{% if n.version %} {{ n.version }}{% endif %}</span><span>{{ n.created|d }}</span><span>Просмотров: {{ n.views }}</span></div>
+  <h1>{{ n.title }}</h1>
+  {% if n.summary %}<p class="lead">{{ n.summary }}</p>{% endif %}
+  {% if n.image %}<img class="hero" src="{{ n.image }}" alt="">{% endif %}
+  {% for p in n.body|paras %}<p>{{ p }}</p>{% endfor %}
+  {% if n.source %}<p class="mut">Источник: <a href="{{ n.source }}" target="_blank" rel="noopener"><u>{{ n.source }}</u></a></p>{% endif %}
+  <div class="actions">
+    {% if g.user %}
+      <form method="post" action="/like/{{ n.id }}"><button class="act {{ 'on' if liked }}">♥ Нравится · {{ n.likes }}</button></form>
+      <form method="post" action="/fav/{{ n.id }}"><button class="act {{ 'on' if faved }}">★ {{ 'В избранном' if faved else 'В избранное' }}</button></form>
+    {% else %}
+      <span class="mut">♥ {{ n.likes }} · <a href="/login"><u>Войдите</u></a>, чтобы ставить лайки и сохранять новости</span>
+    {% endif %}
+    {% if g.user and g.user.is_admin %}<a class="act" href="/admin/news/{{ n.id }}/edit">Редактировать</a>{% endif %}
+  </div>
+</article>
+
+<section class="post" id="comments">
+  <h2>Комментарии ({{ comments|length }})</h2>
+  {% if g.user %}
+  <form method="post" action="/news/{{ n.id }}/comment">
+    <textarea name="body" rows="3" maxlength="1000" placeholder="Ваш комментарий" required></textarea>
+    <button class="btn">Отправить</button>
+  </form>
+  {% else %}<p class="mut"><a href="/login"><u>Войдите</u></a>, чтобы комментировать.</p>{% endif %}
+  {% for c in comments %}
+  <div class="comment">
+    <div class="meta"><b>{{ c.username }}</b><span>{{ c.created[:16] }}</span>
+      {% if g.user and (g.user.is_admin or g.user.id == c.user_id) %}
+      <form method="post" action="/comment/{{ c.id }}/delete" class="inline"><button class="link">Удалить</button></form>{% endif %}
+    </div>
+    <p>{{ c.body }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import card with context %}
+{% block body %}
+<h1 class="page">{{ title }}</h1>
+{% if wipe %}
+<div class="status">
+  <div class="panel" style="--c:#b8461b"><span class="mut">Следующее обновление и вайп Rust</span><b>{{ wipe|ru_dt }}</b><span class="count" data-countdown="{{ wipe.isoformat() }}"></span></div>
+  {% if last_rust %}<a class="panel" href="/news/{{ last_rust.id }}" style="--c:#b8461b"><span class="mut">Свежее по Rust</span><b>{{ last_rust.version }}</b><span>{{ last_rust.title }}</span></a>{% endif %}
+  {% if last_patch %}<a class="panel" href="/news/{{ last_patch.id }}" style="--c:#3a4fb5"><span class="mut">Последний патч Dota 2</span><b>{{ last_patch.version }}</b><span>{{ last_patch.title }}</span></a>{% endif %}
+</div>
+{% endif %}
+{% if game %}
+<div class="filters">
+  <a href="/game/{{ game }}" class="{{ 'on' if not kind }}">Всё</a>
+  {% for k, v in KINDS.items() %}<a href="/game/{{ game }}?kind={{ k }}" class="{{ 'on' if kind == k }}">{{ v }}</a>{% endfor %}
+</div>
+{% endif %}
+{% if news %}
+<div class="layout">
+  <div>
+    {{ card(news[0], True) }}
+    <div class="grid">{% for n in news[1:] %}{{ card(n) }}{% endfor %}</div>
+  </div>
+  {% if popular %}
+  <aside>
+    <h2>Популярное</h2>
+    {% for n in popular %}<a class="pop" href="/news/{{ n.id }}"><b>{{ loop.index }}</b><span>{{ n.title }}</span></a>{% endfor %}
+  </aside>
+  {% endif %}
+</div>
+{% else %}<p class="empty">Здесь пока ничего нет.</p>{% endif %}
+{% endblock %}

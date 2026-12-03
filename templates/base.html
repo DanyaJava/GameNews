@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GameNews: новости Rust и Dota 2{% endblock %}</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="mast">
+  <div class="bar">
+    <form action="/" class="search"><input name="s" placeholder="Поиск новостей" value="{{ request.args.get('s', '') }}"></form>
+    <div class="acct">
+      {% if g.user %}<span class="mut">{{ g.user.username }}</span>
+        {% if g.user.is_admin %}<a href="/admin">Админ-панель</a>{% endif %}<a href="/logout">Выйти</a>
+      {% else %}<a href="/login">Войти</a><a class="btn" href="/register">Регистрация</a>{% endif %}
+    </div>
+  </div>
+  <a class="logo" href="/">Game<b>News</b></a>
+  <nav>
+    <a href="/">Все новости</a>
+    {% for k, v in GAMES.items() %}<a href="/game/{{ k }}" style="--c:{{ v.color }}">{{ v.name }}</a>{% endfor %}
+    <a href="/updates">Лента обновлений</a>
+    <a href="/favorites">Избранное</a>
+  </nav>
+</header>
+{% with m = get_flashed_messages() %}{% if m %}<div class="flash">{{ m[0] }}</div>{% endif %}{% endwith %}
+<main>{% block body %}{% endblock %}</main>
+<footer>GameNews · учебный проект</footer>
+<script>
+document.querySelectorAll('[data-countdown]').forEach(el => {
+  const t = new Date(el.dataset.countdown).getTime();
+  const tick = () => { const s = Math.max(0, Math.floor((t - Date.now()) / 1000));
+    el.textContent = 'через ' + Math.floor(s / 86400) + ' д ' + Math.floor(s % 86400 / 3600) + ' ч ' + Math.floor(s % 3600 / 60) + ' мин'; };
+  tick(); setInterval(tick, 30000);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Лента обновлений · GameNews{% endblock %}
+{% block body %}
+<h1 class="page">Лента обновлений</h1>
+<p class="mut">Официальные новости Rust и Dota 2 из Steam, обновляются раз в 10 минут. Тексты на английском, полная версия по ссылке.
+  Следующее обновление Rust: <b>{{ wipe|ru_dt }}</b> (<span data-countdown="{{ wipe.isoformat() }}"></span>).</p>
+{% if not feeds.rust and not feeds.dota %}
+  <div class="panel empty">Steam сейчас не ответил. Обнови страницу через минуту.<br><code>{{ error or "Ошибки сети нет, но новостей не пришло" }}</code></div>
+{% endif %}
+<div class="two">
+  {% for k, items in feeds.items() %}
+  <section style="--c:{{ GAMES[k].color }}">
+    <h2 class="feedh">{{ GAMES[k].name }}</h2>
+    {% for i in items %}
+    <div class="feed">
+      <div class="meta"><span>{{ i.date|ru_dt }}</span></div>
+      <h3><a href="{{ i.url }}" target="_blank" rel="noopener">{{ i.title }}</a></h3>
+      {% if i.text %}<p class="mut">{{ i.text }}{{ '…' if i.text|length >= 279 }}</p>{% endif %}
+    </div>
+    {% else %}<p class="mut">Нет данных.</p>{% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
